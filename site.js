@@ -108,10 +108,11 @@ function renderPlayer(section, items) {
   if (!items.length) return;
   const media = section.querySelector('audio,video');
   const video = media.tagName === 'VIDEO';
+  const description = section.querySelector('.description');
   // Use the static feature as the final video in the editable library.
   const featured = video && {
     title: section.querySelector('.release').textContent,
-    description: section.querySelector('.description').textContent,
+    description: [...description.childNodes],
     label: media.getAttribute('aria-label'),
     genre: section.querySelector('.genre').textContent,
     src: media.src, poster: media.poster, captions: media.querySelector('track')
@@ -148,12 +149,13 @@ function renderPlayer(section, items) {
       art.alt = item.title + ' artwork';
     }
     section.querySelector('.release').textContent = item.title;
-    section.querySelector('.description').textContent = item.description;
+    if (item === featured) description.replaceChildren(...featured.description);
+    else description.textContent = item.description;
     section.querySelector('.genre').textContent = video ? item.genre || 'Station video' : item.artist;
     if (play) media.play().catch(() => { /* Native controls remain available. */ });
   }
   media.addEventListener('error', () => {
-    section.querySelector('.description').textContent = 'This file could not be played in your browser.';
+    description.textContent = 'This file could not be played in your browser.';
   });
   choose(0, false);
 }
