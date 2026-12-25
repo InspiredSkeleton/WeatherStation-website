@@ -97,10 +97,6 @@ if (navigator.clipboard?.writeText) {
 }
 
 
-const builtin = {
-  title: 'Station ID', description: 'An eight-second silent signal from The Weather Station.',
-  builtin: true, kind: 'video'
-};
 function makeElement(tag, text, className) {
   const el = document.createElement(tag);
   if (text) el.textContent = text;
@@ -112,7 +108,15 @@ function renderPlayer(section, items) {
   if (!items.length) return;
   const media = section.querySelector('audio,video');
   const video = media.tagName === 'VIDEO';
-  if (video) items.push(builtin);
+  // Use the static feature as the final video in the editable library.
+  const featured = video && {
+    title: section.querySelector('.release').textContent,
+    description: section.querySelector('.description').textContent,
+    label: media.getAttribute('aria-label'),
+    genre: section.querySelector('.genre').textContent,
+    src: media.src, poster: media.poster, captions: media.querySelector('track')
+  };
+  if (video) items.push(featured);
   const playlist = section.querySelector('.playlist');
   const art = section.querySelector('.album');
   const discord = section.querySelector('.community');
@@ -128,17 +132,24 @@ function renderPlayer(section, items) {
     const item = items[index];
     buttons.forEach((btn,i) => btn.setAttribute('aria-pressed', String(i === index)));
     media.pause();
-    media.src = item.builtin ? 'assets/station-id.mp4' : '/media/' + item.file;
+    media.src = item === featured ? featured.src : '/media/' + item.file;
     media.hidden = false;
-    media.setAttribute('aria-label', item.title);
-    if (video) media.poster = item.cover ? '/media/' + item.cover : 'assets/television.webp';
-    else {
+    media.setAttribute('aria-label', item === featured ? featured.label : item.title);
+    if (video) {
+      featured.captions?.remove();
+      if (item === featured) {
+        media.poster = featured.poster;
+        if (featured.captions) media.append(featured.captions);
+      } else {
+        media.poster = item.cover ? '/media/' + item.cover : 'assets/television.webp';
+      }
+    } else {
       art.src = item.cover ? '/media/' + item.cover : 'assets/tape.webp';
       art.alt = item.title + ' artwork';
     }
     section.querySelector('.release').textContent = item.title;
     section.querySelector('.description').textContent = item.description;
-    section.querySelector('.genre').textContent = video ? 'Station video' : item.artist;
+    section.querySelector('.genre').textContent = video ? item.genre || 'Station video' : item.artist;
     if (play) media.play().catch(() => { /* Native controls remain available. */ });
   }
   media.addEventListener('error', () => {
