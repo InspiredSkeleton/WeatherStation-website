@@ -385,11 +385,12 @@ h2::before {
   background: linear-gradient(145deg,var(--charcoal),#160d16);
   transition: border-color .25s,box-shadow .25s;
 }
-.game:nth-child(2) { --tint: #fa96cc }
-.game:nth-child(3) { --tint: var(--amber) }
+.game:nth-child(3n+2) { --tint: #fa96cc }
+.game:nth-child(3n) { --tint: var(--amber) }
 .game:nth-child(3) img { object-position: center 15% }
 .game:is(:hover,:focus-within) { border-color: var(--tint); box-shadow: 0 0 25px color-mix(in srgb, var(--tint) 15%, transparent) }
 .cover { position: relative; aspect-ratio: 2.4; overflow: hidden; background: var(--cherry) }
+.cover.classic { aspect-ratio: 16 / 9 }
 .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s }
 .cover.lighthouse img { object-position: top }
 .cover::after { content:""; position:absolute; inset: 0; background: linear-gradient(transparent 65%,#31001855) }
@@ -529,6 +530,7 @@ footer a:hover { color: var(--acid) }
   [data-layout=list] .game { gap: 14px; padding: 12px; border-radius: 12px }
   [data-layout=list] .info { padding: 0; font-size: 13px; gap: 4px }
   [data-layout=list] .cover { width: 25%; align-self: center; aspect-ratio: 1 }
+  [data-layout=list] .cover.classic img { height: 136% }
   [data-layout=list] .lighthouse img { transform: scale(1.4); transform-origin: center top }
   [data-layout=list] .info a { padding-top: 3px }
   [data-layout=list] .info p { display: none }
