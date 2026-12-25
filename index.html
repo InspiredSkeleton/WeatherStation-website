@@ -1,219 +1,245 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Weather Station — Roblox Game Drops & Links</title>
-  <meta name="description" content="TheWeatherStation.info — announcements for new Roblox game releases plus a hub for all previous games and socials." />
-  <meta property="og:title" content="The Weather Station — New Roblox Drops" />
-  <meta property="og:description" content="Announcements for new Roblox releases plus links to all previous games and socials." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://theweatherstation.info" />
-  <meta property="og:image" content="/og-image.png?v=20250830-1" />
-  <meta name="theme-color" content="#0f172a" />
-  <link rel="icon" href="/favicon.ico?v=20250830-1" />
-  <style>
-    :root {
-      --bg: #0b1020;
-      --panel: #111630;
-      --text: #e5e7eb;
-      --muted: #94a3b8;
-      --brand: #60a5fa;
-      --accent: #f97316;
-      --ring: rgba(99, 102, 241, .5);
-    }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body {
-      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
-      background: radial-gradient(1200px 600px at 80% -10%, rgba(96,165,250,.12), transparent 60%),
-                  radial-gradient(1000px 500px at -10% 0%, rgba(249,115,22,.10), transparent 60%),
-                  var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px; }
-    header { display:flex; align-items:center; justify-content: space-between; gap:16px; }
-    .brand { display:flex; align-items:center; gap:12px; font-weight: 800; letter-spacing: .3px; }
-    .logo { width:36px; height:36px; border-radius:10px; background: linear-gradient(135deg, var(--brand), var(--accent)); display:grid; place-items:center; box-shadow: 0 10px 30px rgba(96,165,250,.25); }
-    .logo svg { width:22px; height:22px; color:#0b1020; }
-    .nav { display:flex; gap: 10px; }
-    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:14px; background: #ffffff12; border: 1px solid #ffffff1a; backdrop-filter: blur(6px); transition: .2s ease; }
-    .btn:hover { transform: translateY(-1px); background:#ffffff1c; }
-    .btn.primary { background: linear-gradient(135deg, var(--brand), #7c3aed); border: none; color: #0b1020; font-weight: 700; }
-    .btn.primary:hover { filter: brightness(1.05); }
-
-    .bar { margin-top:18px; border:1px solid #ffffff1a; background:#0f172a; color:#cbd5e1; padding:10px 14px; border-radius: 12px; display:flex; align-items:center; gap:10px; }
-    .pulse { width:10px; height:10px; border-radius:50%; background: #22c55e; box-shadow: 0 0 0 0 #22c55e; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)} 70%{box-shadow:0 0 0 10px rgba(34,197,94,0)} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0)} }
-
-    .hero { display:grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: center; margin-top: 28px; }
-    @media (max-width: 900px){ .hero{ grid-template-columns: 1fr; } }
-    .card { background: #0b1228; border:1px solid #1e293b; border-radius: 18px; padding: 22px; box-shadow: 0 10px 30px rgba(2,6,23,.4); }
-    h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.15; margin:0 0 10px; letter-spacing: .2px; }
-    .sub { color: var(--muted); margin: 0 0 18px; }
-    .meta { display:flex; gap:12px; flex-wrap:wrap; color:#cbd5e1; font-size: 14px; }
-    .meta span { background:#0f172a; border:1px solid #1f2937; padding:6px 10px; border-radius: 999px; }
-    .cta { display:flex; gap:10px; margin-top:18px; flex-wrap: wrap; }
-
-    .mock { aspect-ratio: 16/10; border-radius:16px; border:1px solid #1e293b; overflow:hidden; position:relative; background: linear-gradient(135deg, #111630, #0b1228); display:grid; place-items:center; }
-    .mock .badge { position:absolute; top:12px; left:12px; background:rgba(255,255,255,0.80); border:1px solid #ffffff1a; padding:6px 10px; border-radius:999px; font-size:12px; color:#000000; }
-
-    .section { margin-top: 34px; }
-    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; }
-    @media (max-width: 1000px){ .grid{ grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px){ .grid{ grid-template-columns: 1fr; } }
-    .game { background:#0b1228; border:1px solid #1e293b; border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
-    .game .thumb { aspect-ratio: 16/9; background:#111630 url('thumb-placeholder.jpg?v=20250830-1') center/cover no-repeat; border-bottom:1px solid #1e293b; }
-    .game .body { padding:14px; display:flex; flex-direction:column; gap:8px; }
-    .game h3 { margin: 0; font-size: 18px; letter-spacing:.2px; }
-    .game p { margin: 0; color:#a8b1c5; font-size: 14px; }
-
-    footer { margin: 40px 0 10px; display:flex; align-items:center; justify-content:space-between; gap:12px; color:#9aa3b8; font-size:14px; flex-wrap:wrap; }
-    .socials { display:flex; gap:10px; }
-    .chip { border:1px solid #1e293b; padding:6px 10px; border-radius:999px; background:#0f172a; }
-
-    /* focus */
-    .btn:focus, a:focus { outline: none; box-shadow: 0 0 0 4px var(--ring); }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Weather Station — Games, Videos &amp; Music</title>
+  <meta name="description" content="An independent studio making Unreal Engine games, original music and videos. Watch, listen, shop and join The Weather Station on Discord.">
+  <meta name="theme-color" content="#27040d">
+  <link rel="canonical" href="https://theweatherstation.info/">
+  <meta property="og:title" content="The Weather Station">
+  <meta property="og:description" content="Games, original music, videos and limited releases from The Weather Station.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://theweatherstation.info/">
+  <meta property="og:image" content="https://theweatherstation.info/assets/broadcast.webp">
+  <meta property="og:image:alt" content="A radio mast over a glowing desert at night">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-        <style>
-            .logo {
-            width:36px;
-            height:36px;
-            border-radius:10px;
-            background: linear-gradient(135deg, #60a5fa, #f97316);
-            display:grid;
-            place-items:center;
-            box-shadow: 0 10px 30px rgba(96,165,250,.25);
-            overflow:hidden;
-            }
-            .logo img {
-            max-width: 70%;
-            max-height: 70%;
-            object-fit: contain;
-            display:block;
-            }
-            </style>
-      <div class="brand" aria-label="site brand">
-        <div class="logo" aria-hidden="true">
-           <img class="logo" src="Images/Icon.png?v=20250830-1" alt="A picture of a UFO">
-        </div>
-        <span>The Weather Station</span>
-      </div>
-      <nav class="nav" aria-label="primary">
-        <a class="btn" href="https://www.roblox.com/users/19436521/profile" target="_blank" rel="noopener">Roblox Profile</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="discord" viewBox="0 0 24 24">
+      <path stroke="none" fill="currentColor" fill-rule="evenodd" d="M20.3 4.5a20 20 0 0 0-5-1.5l-.6 1.3a18 18 0 0 0-5.4 0L8.7 3a20 20 0 0 0-5 1.5C1.2 8.3.2 12.1.5 17.3a20 20 0 0 0 6 3l1.2-2a14 14 0 0 1-2-1l.6-.5a14.7 14.7 0 0 0 11.4 0l.6.5a14 14 0 0 1-2 1l1.2 2a20 20 0 0 0 6-3c.3-5.2-.7-9-3.2-12.8ZM8.2 14.9c-1.1 0-2.1-1.1-2.1-2.5s1-2.5 2.1-2.5c1.2 0 2.2 1.1 2.2 2.5s-1 2.5-2.2 2.5Zm7.6 0c-1.2 0-2.2-1.1-2.2-2.5s1-2.5 2.2-2.5c1.1 0 2.1 1.1 2.1 2.5s-1 2.5-2.1 2.5Z"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4a1.5 1.5 0 0 1 2.3-1.3l14 8a1.5 1.5 0 0 1 0 2.6l-14 8A1.5 1.5 0 0 1 5 20Z"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3ZM8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="controller" viewBox="0 0 24 24">
+      <path d="M8 5h8c3 0 4.4 1.8 5 5l1 6.5c.5 3.3-2.5 4.5-4.5 2.2L15 16H9l-2.5 2.7C4.5 21 1.5 19.8 2 16.5L3 10c.6-3.2 2-5 5-5Z"/>
+      <path d="M6 10.5h4M8 8.5v4m7-1h.1M18 9.5h.1"/>
+    </symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><g fill="currentColor" stroke="none">
+      <rect x="3" y="3" width="7.6" height="7.6" rx="1.45"/><rect x="13.4" y="3" width="7.6" height="7.6" rx="1.45"/>
+      <rect x="3" y="13.4" width="7.6" height="7.6" rx="1.45"/><rect x="13.4" y="13.4" width="7.6" height="7.6" rx="1.45"/>
+    </g></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  </svg>
+  <a href="#channels" class="skip">Skip to channels</a>
+  <header class="topbar">
+    <div class="container bar">
+      <a class="brand" href="#home" aria-label="TWS — The Weather Station home">
+        <img src="assets/mark.svg" width="42" height="42" alt="">TWS
+      </a>
+      <button hidden class="hamburger" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav aria-label="Main" id="navigation">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#videos">Videos</a>
+        <a href="#music">Music</a>
+        <a href="#shop">Shop</a>
+        <a href="#archive">Archive</a>
+        <a href="#contact">Contact</a>
       </nav>
-    </header>
-
-    <div id="announce" class="bar" data-live="true">
-      <div class="pulse" aria-hidden="true"></div>
-      <div>
-        <strong>Live Update:</strong>
-        <span id="announce-text">News will be announced here. Watch this space.</span>
-      </div>
+      <a class="button community" href="https://discord.gg/94g4VAJtms" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#discord"/></svg>Join Discord<svg aria-hidden="true" class="arrow"><use href="#external"/></svg></a>
     </div>
+  </header>
 
-    <section class="hero" aria-labelledby="latest">
-      <div class="card">
-        <h1 id="latest">The Kitchen: Whats being cooked up right now?</h1>
-        <p class="sub">When a new game goes live, I will post information about it here. </p>
-        <div class="meta">
-          <span id="release-date">No release yet</span>
-          <span id="release-status">Status: Cooking</span>
-        </div>
-        <div class="cta"></div>
+  <main>
+    <div class="landing">
+    <section class="hero" id="home" aria-labelledby="title">
+      <div class="transmitter" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 900px)" srcset="assets/broadcast-small.webp">
+          <img src="assets/broadcast.webp" width="2020" height="778" alt="" fetchpriority="high">
+        </picture>
+        <span class="pulse"></span>
       </div>
-      <div class="mock">
-        <div class="badge">Preview: The Labyrinth Experience</div>
-        <img id="promo" src="Images/TempImage.png?v=20250830-2" alt="Latest release promo" style="max-width:100%; max-height:100%; object-fit:cover;" />
+      <div class="container intro">
+        <p class="eyebrow">
+          <svg aria-hidden="true" viewBox="0 0 38 22">
+            <path d="M1 10v2m4-6v10m4-8v6m4-12v18m4-14v10m4-13v16m4-12v8m4-10v12m4-9v6m4-4v2"/>
+          </svg>
+          Independent Studio
+        </p>
+        <h1 id="title">The Weather <span>Station</span></h1>
+        <p class="summary">Our next game, <a href="#labyrinth">The Labyrinth</a>, is in development. Tune in for Unreal Engine updates, original music, and strange transmissions after dark.</p>
+        <div class="actions">
+          <a class="button primary" href="#videos"><svg aria-hidden="true"><use href="#play"/></svg>Watch Videos</a>
+          <a class="button secondary" href="#shop"><svg aria-hidden="true"><use href="#bag"/></svg>Visit Shop</a>
+        </div>
       </div>
     </section>
+    <section class="container spotlight" id="labyrinth" aria-labelledby="labyrinth-title">
+      <a class="first-look" href="assets/games/labyrinth.webp">
+        <img src="assets/games/labyrinth-preview.webp" width="480" height="480" alt="A sun and crescent moon watch over a golden maze with a keyhole at its center.">
+        <div class="teaser">
+          <p class="eyebrow">Game sneak peek</p>
+          <h2 id="labyrinth-title">The Labyrinth</h2>
+          <p>At the heart of the maze is a keyhole. What do you think it opens?</p>
+          <span>View artwork <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+        </div>
+      </a>
+    </section>
+    <section class="container channels" id="channels" aria-labelledby="channel-title">
+      <div class="section-heading"><h2 id="channel-title">Station Channels</h2></div>
+      <div class="catalog">
+        <a class="channel" href="#videos">
+          <img src="assets/television.webp" alt="" width="860" height="484">
+          <div class="channel-caption"><svg aria-hidden="true"><use href="#play"/></svg><h3>Videos</h3><svg aria-hidden="true"><use href="#next"/></svg></div>
+          <p>Studio broadcasts</p>
+        </a>
+        <a class="channel" href="#music">
+          <img src="assets/tape.webp" alt="" width="860" height="484">
+          <div class="channel-caption"><svg aria-hidden="true"><use href="#headphones"/></svg><h3>Music</h3><svg aria-hidden="true"><use href="#next"/></svg></div>
+          <p>Tracks and soundtracks</p>
+        </a>
+        <a class="channel" href="#shop">
+          <img src="assets/pins.webp" alt="" width="860" height="484">
+          <div class="channel-caption"><svg aria-hidden="true"><use href="#bag"/></svg><h3>Shop</h3><svg aria-hidden="true"><use href="#next"/></svg></div>
+          <p>Sound packs, art and pins</p>
+        </a>
+      </div>
+    </section>
+    </div>
 
-    <section id="games" class="section" aria-labelledby="grid-title">
-      <h2 id="grid-title" style="margin:0 0 12px; font-size:22px; letter-spacing:.2px;">Previous Games</h2>
-      <div class="grid" id="games-grid">
+    <section class="page container" id="videos" aria-labelledby="videos-heading">
+      <a class="back" href="#home">← Back to the station</a>
+      <h1 id="videos-heading">Videos</h1>
+      <div class="feature">
+        <video id="player" controls preload="none" playsinline poster="assets/television.webp" src="assets/station-id.mp4" aria-label="Station ID"></video>
+        <div class="media-copy">
+          <p class="genre">Station video</p><h2 class="release">Station ID</h2>
+          <p class="description">An eight-second silent signal from The Weather Station.</p>
+        </div>
+      </div>
+      <div class="playlist" role="group" aria-label="Video selection"></div>
+    </section>
+
+    <section class="page container" id="music" aria-labelledby="music-heading">
+      <a class="back" href="#home">← Back to the station</a>
+      <h1 id="music-heading">Music</h1>
+      <div class="feature">
+        <img class="album" width="860" height="484" src="assets/tape.webp" alt="The Weather Station cassette">
+        <div class="media-copy">
+          <p class="genre">Original music</p><h2 class="release">Between broadcasts</h2>
+          <p class="description">No tracks have aired yet. Join us on Discord to hear when the first one lands.</p>
+          <audio controls hidden preload="none" aria-label="Music player"></audio>
+          <a class="button community" href="https://discord.gg/94g4VAJtms" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#discord"/></svg>Join Discord<svg aria-hidden="true" class="arrow"><use href="#external"/></svg></a>
+        </div>
+      </div>
+      <div class="playlist" role="group" aria-label="Track selection"></div>
+    </section>
+
+    <section class="page container" id="shop" aria-labelledby="shop-heading">
+      <a class="back" href="#home">← Back to the station</a>
+      <h1 id="shop-heading">Station Shop</h1>
+      <div class="feature shop-preview">
+        <img src="assets/pins.webp" width="920" height="518" alt="Concept illustration of signal tower enamel pins and desert art prints">
+        <div class="media-copy">
+          <p class="genre">Coming soon</p>
+          <h2 class="release">Sound packs, limited art &amp; enamel pins</h2>
+          <p>Nothing’s on sale yet. We’ll announce the first drop in Discord.</p>
+          <a class="button community" href="https://discord.gg/94g4VAJtms" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#discord"/></svg>Join Discord<svg aria-hidden="true" class="arrow"><use href="#external"/></svg></a>
+          <small>Concept artwork shown.</small>
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label="Shop categories"></div>
+      <div class="products catalog"></div>
+    </section>
+
+    <section class="page container games" id="archive" aria-labelledby="games-title">
+      <a class="back" href="#home">← Back to the station</a>
+      <h1>Game Archive</h1>
+      <p class="archive-note">These are our earlier Roblox games. New games from The Weather Station are being built in Unreal Engine.</p>
+      <div class="section-heading">
+        <h2 id="games-title">Past Games</h2>
+        <div hidden class="views" role="group" aria-label="Game layout">
+          <button aria-label="Grid view" title="Grid view" aria-pressed="true" data-view="grid"><svg aria-hidden="true"><use href="#grid"/></svg></button>
+          <button aria-label="List view" title="List view" aria-pressed="false" data-view="list"><svg aria-hidden="true"><use href="#list"/></svg></button>
+        </div>
+      </div>
+      <div class="catalog" data-layout="grid">
         <article class="game">
-          <a class="thumb" href="https://www.roblox.com/games/103357428282106/build-a-nuke-factory-and-destroy-the-world-tycoon" 
-            target="_blank" 
-            rel="noopener" 
-            aria-label="Open game" 
-            style="display:block; width:300px; aspect-ratio:16/9; border-radius:12px; overflow:hidden;">
-            <img src="Images/NukeGame.png?v=20250830-1" 
-                 alt="Build a Nuke Factory and Destroy the World Tycoon" 
-                 style="width:100%; height:100%; object-fit:cover; display:block; border-radius:inherit;">
-          </a>
-          
-          <div class="body">
-            <h3>Build a Nuke Factory & Destroy the World Tycoon</h3>
-            <p>Nuke your own Grandma with illegally sourced nuclear missiles (Thank you Mr. Sir), all in the spirit of Capitalism!</p>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
-              <a class="btn" href="https://www.roblox.com/games/103357428282106/build-a-nuke-factory-and-destroy-the-world-tycoon" target="_blank" rel="noopener">Play</a>
-            </div>
+          <div class="cover"><img src="assets/games/harvest.webp" width="896" height="504" alt="A farmer waters his corn as an enormous spider creeps up behind him" loading="lazy" decoding="async"></div>
+          <div class="info">
+            <p class="genre">Horror RPG</p>
+            <h3>Hexed Harvest</h3>
+            <p>Grow cursed crops, dig beneath the desert, and find out why your corn is making noises.</p>
+            <a href="https://www.roblox.com/games/123573203348301/Hexed-Harvest" target="_blank" rel="noopener" aria-label="Play on Roblox — Hexed Harvest">
+              Play on Roblox<svg class="arrow" aria-hidden="true"><use href="#external"/></svg>
+            </a>
+          </div>
+        </article>
+        <article class="game">
+          <div class="cover lighthouse"><img src="assets/games/lighthouse.webp" width="768" height="432" alt="A lighthouse under a swirling orange and purple sky" loading="lazy" decoding="async"></div>
+          <div class="info">
+            <p class="genre">Co-op Survival</p>
+            <h3>Keep the lighthouse ON!!!</h3>
+            <p>Keep the light burning for seven nights. When it goes dark, things get in.</p>
+            <a href="https://www.roblox.com/games/79873727027556/Keep-the-lighthouse-ON" target="_blank" rel="noopener" aria-label="Play on Roblox — Keep the lighthouse ON!!!">
+              Play on Roblox<svg class="arrow" aria-hidden="true"><use href="#external"/></svg>
+            </a>
+          </div>
+        </article>
+        <article class="game">
+          <div class="cover"><img src="assets/games/factory.webp" width="767" height="432" alt="A missile on its launch pad inside the factory" loading="lazy" decoding="async"></div>
+          <div class="info">
+            <p class="genre">Tycoon <span>by Pile of Garbage</span></p>
+            <h3>Build a Nuke Factory &amp; Destroy the World Tycoon</h3>
+            <p>Run a factory, cut shady deals, and take on King Roblox. Forklift training optional.</p>
+            <a href="https://www.roblox.com/games/103357428282106/build-a-nuke-factory-and-destroy-the-world-tycoon?ref=theweatherstation.info" target="_blank" rel="noopener" aria-label="Play on Roblox — Build a Nuke Factory and Destroy the World Tycoon">
+              Play on Roblox<svg class="arrow" aria-hidden="true"><use href="#external"/></svg>
+            </a>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="socials" class="section" aria-labelledby="socials-title">
-      <h2 id="socials-title" style="margin:0 0 12px; font-size:22px; letter-spacing:.2px;">Follow & Connect</h2>
-      <div class="socials">
-        <a class="chip" href="https://www.youtube.com/@The_Weather_Station" target="_blank" rel="noopener">YouTube</a>
-        <a class="chip" href="mailto:weatherstationmediarelations@gmail.com">Email</a>
+    <p class="container notice" role="status"></p>
+    <div class="station">
+      <div class="container details">
+        <section id="studio" aria-labelledby="studio-title">
+          <h2 id="studio-title">Join the station</h2>
+          <p>Find us on Discord for game updates, new tracks, video premieres, and first looks at the next shop drop.</p>
+          <a class="button community" href="https://discord.gg/94g4VAJtms" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#discord"/></svg>Join Discord<svg aria-hidden="true" class="arrow"><use href="#external"/></svg></a>
+        </section>
+        <section id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Contact</h2>
+          <p>For press, collaborations, and shop questions, email the studio.</p>
+          <div class="address">
+            <a href="mailto:weatherstationmediarelations@gmail.com" id="email"><svg aria-hidden="true"><use href="#mail"/></svg>weatherstationmediarelations@gmail.com</a>
+            <button hidden aria-label="Copy email address" title="Copy email address" id="copy-email"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+            <span role="status"></span>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
+  </main>
 
-    <footer>
-      <div>© <span id="year"></span> The Weather Station</div>
-      <div>Built fast with ♥ — fuck you trying to steal my shit you ass bastard get out of here I swear to god Ill come fuckin rob your house</div>
-    </footer>
-  </div>
-
-  <script>
-    // ---- QUICK CONFIG (edit and publish) ----
-    const VERSION = '20250830-2';
-
-    const CONFIG = {
-      announceLive: true,
-      announceText: "Updates will be posted here. Watch this space.",
-      latest: {
-        title: "Latest Release",
-        date: "",
-        status: "Status: Building",
-        playUrl: "https://www.roblox.com/games/0000000",
-        trailerUrl: "https://youtu.be/",
-        promoSrc: "Images/TempImage.png?v=" + VERSION
-      }
-    };
-
-    // apply config
-    const year = document.getElementById('year');
-    if (year) year.textContent = new Date().getFullYear();
-
-    const announce = document.getElementById('announce');
-    const announceText = document.getElementById('announce-text');
-    if (!CONFIG.announceLive) announce.style.display = 'none';
-    else announceText.textContent = CONFIG.announceText;
-
-    const play = document.getElementById('play-link');
-    const trailer = document.getElementById('trailer-link');
-    const promo = document.getElementById('promo');
-    const rDate = document.getElementById('release-date');
-    const rStatus = document.getElementById('release-status');
-    if (play && CONFIG.latest.playUrl) play.href = CONFIG.latest.playUrl;
-    if (trailer && CONFIG.latest.trailerUrl) trailer.href = CONFIG.latest.trailerUrl;
-    if (promo && CONFIG.latest.promoSrc) promo.src = CONFIG.latest.promoSrc;
-    if (rDate) rDate.textContent = CONFIG.latest.date || 'TBA';
-    if (rStatus) rStatus.textContent = CONFIG.latest.status;
-
-    // Optional: UTM tagging for outbound links
-    [...document.querySelectorAll('.game a.btn[href^="https://www.roblox.com"]')].forEach(a => {
-      try { const u = new URL(a.href); u.search += (u.search ? '&' : '?') + 'ref=theweatherstation.info'; a.href = u.toString(); } catch(e){}
-    });
-  </script>
+  <dialog id="art-viewer" aria-label="The Labyrinth artwork">
+    <form method="dialog"><button aria-label="Close preview" autofocus>×</button></form>
+    <img width="1024" height="1024" alt="The Labyrinth. The sun, moon and stars surround a gold circular maze with a keyhole at its center.">
+  </dialog>
+  <footer class="container">
+    <span>© <span id="year"></span> The Weather Station</span>
+    <a href="#home">Home<svg aria-hidden="true"><use href="#up"/></svg></a>
+  </footer>
 </body>
 </html>
